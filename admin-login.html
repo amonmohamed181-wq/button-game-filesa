@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل دخول الأدمن</title>
+  <style>
+    body {font-family: Arial; background:#222; color:#fff; display:flex; justify-content:center; align-items:center; height:100vh;}
+    .login-box {background:#333; padding:30px; border-radius:12px; text-align:center;}
+    input {display:block; margin:10px auto; padding:10px; border-radius:8px; border:none; width:200px;}
+    button {padding:10px 20px; background:#4CAF50; color:white; border:none; border-radius:8px; cursor:pointer;}
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>تسجيل دخول الأدمن</h2>
+    <input type="password" id="password" placeholder="كلمة السر">
+    <button onclick="login()">دخول</button>
+  </div>
+  <script>
+    function login(){
+      let pass = document.getElementById("password").value;
+      if(pass === "1234"){ // غير كلمة السر هنا
+        window.location.href = "admin-dashboard.html";
+      } else {
+        alert("❌ كلمة السر غلط");
+      }
+    }
+  </script>
+</body>
+</html>

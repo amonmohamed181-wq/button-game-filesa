@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة الأدمن</title>
+  <style>
+    body {font-family: Arial; background:#111; color:#fff; padding:20px;}
+    h1 {text-align:center; color:#4CAF50;}
+    .request {background:#222; padding:15px; border-radius:10px; margin:10px 0; display:flex; justify-content:space-between; align-items:center;}
+    button {padding:6px 12px; border:none; border-radius:8px; cursor:pointer;}
+    .approve {background:#4CAF50; color:#fff;}
+    .reject {background:#f44336; color:#fff;}
+  </style>
+</head>
+<body>
+  <h1>📋 لوحة التحكم</h1>
+  <div id="requests"></div>
+
+  <script>
+    let requests = JSON.parse(localStorage.getItem("requests")) || [];
+
+    function renderRequests(){
+      let container = document.getElementById("requests");
+      container.innerHTML = "";
+      requests.forEach((r,i)=>{
+        let div = document.createElement("div");
+        div.className="request";
+        div.innerHTML = `<span>📱 رقم: ${r.phone}</span>
+          <div>
+            <button class="approve" onclick="approve(${i})">✔ موافقة</button>
+            <button class="reject" onclick="reject(${i})">❌ رفض</button>
+          </div>`;
+        container.appendChild(div);
+      });
+    }
+
+    function approve(i){
+      requests[i].approved = true;
+      localStorage.setItem("requests", JSON.stringify(requests));
+      alert("✅ تمت الموافقة على اللاعب");
+      renderRequests();
+    }
+
+    function reject(i){
+      requests[i].approved = false;
+      localStorage.setItem("requests", JSON.stringify(requests));
+      alert("❌ تم رفض اللاعب");
+      renderRequests();
+    }
+
+    renderRequests();
+  </script>
+</body>
+</html>
